@@ -1,0 +1,36 @@
+name: Mac
+on:
+  push: { paths: ["mac/**", "core/**", ".github/workflows/mac.yml"] }
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd mac && ./build.sh test
+      - run: cd mac && ./build.sh
+      - name: No networking in the program
+        run: |
+          ! nm -u mac/build/Raqib.app/Contents/MacOS/Raqib | grep -iE "URLSession|CFNetwork|NWConnection|_socket$|_connect$"
+      - name: Draw the screens and run the models
+        run: |
+          mkdir -p shots && B=mac/build/Raqib.app/Contents/MacOS/Raqib
+          $B --render shots && $B --classify design/logo.png core/test/portrait.png shots/today.png | tee out.txt
+          grep -q "small true large true marqo true" out.txt
+      - name: A pretend detection warns, then locks a real app
+        run: cd shots && ../mac/build/Raqib.app/Contents/MacOS/Raqib --check-lock com.apple.TextEdit
+      - name: It opens, scans and stays up; a forced quit brings it back only with the guard on
+        run: |
+          cp -R mac/build/Raqib.app /Applications/ && open /Applications/Raqib.app; sleep 20
+          count() { pgrep -f "/Applications/Raqib.app/Contents/MacOS/Raqib" | wc -l | tr -d ' '; }
+          screencapture -x shots/desktop.png || true
+          test "$(count)" = 1 || { echo "copies: $(count)"; exit 1; }
+          launchctl print gui/$(id -u)/app.raqib.mac.agent | grep -E "state|pid"
+          if lsof -nP -i -a -p "$(pgrep -f /Applications/Raqib.app/Contents/MacOS/Raqib)"; then echo "a network connection"; exit 1; fi
+          pkill -9 -f /Applications/Raqib.app; sleep 12; test "$(count)" = 0
+          defaults write app.raqib.mac guard -bool true; open /Applications/Raqib.app; sleep 14; test "$(count)" = 1
+          pkill -9 -f /Applications/Raqib.app; sleep 14; test "$(count)" = 1; echo "comes back only with the guard on"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with: { name: mac, path: shots }

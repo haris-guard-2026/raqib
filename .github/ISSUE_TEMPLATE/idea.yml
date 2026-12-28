@@ -1,0 +1,7 @@
+name: اقتراح
+description: فكرة تحسّن رقيب
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes: { label: وش الفكرة؟ }
+    validations: { required: true }

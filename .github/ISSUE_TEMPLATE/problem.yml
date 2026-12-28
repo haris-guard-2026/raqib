@@ -1,0 +1,14 @@
+name: مشكلة في رقيب
+description: شي ما يشتغل أو يشتغل غلط
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes: { value: "**البلاغات يشوفها الكل.** لا ترفق صورة من شاشتك ولا سجلك ولا أي شي يعرّف عنك. إذا ما تبي حسابك يظهر، استخدم حساب GitHub ما فيه اسمك." }
+  - type: dropdown
+    attributes: { label: الجهاز, options: [جوال أندرويد, تلفاز, ماك, ويندوز] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: نوع الجهاز وإصدار النظام, placeholder: "مثال: جالكسي S23، أندرويد 15" }
+  - type: textarea
+    attributes: { label: وش صار؟, description: وش سويت، ووش توقعت، ووش طلع لك }
+    validations: { required: true }

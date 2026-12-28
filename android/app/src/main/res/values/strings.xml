@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رقيب</string>
+    <string name="service">يفحص الشاشة على جوالك، وينبهك إذا ظهر محتوى غير لائق، ويقفل التطبيق إذا تكرر. الصور ما تنحفظ ولا تطلع من الجهاز.</string>
+</resources>

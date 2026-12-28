@@ -1,0 +1,26 @@
+name: Windows release file
+# Builds and tests the app from a tag or branch, and adds it to a release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { required: true }
+permissions: { contents: write }
+jobs:
+  pack:
+    runs-on: windows-latest
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", TAG: "${{ inputs.tag }}" }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - run: dotnet build windows/Tests -c Release -o out/tests
+      - run: out/tests/RaqibTests.exe rules
+      - run: out/tests/RaqibTests.exe models
+      - run: out/tests/RaqibTests.exe live
+      - run: dotnet publish windows/App -c Release -o pack/Raqib
+      - run: |
+          rm -f pack/Raqib/*.pdb; test -f pack/Raqib/NOTICE.md; test -f pack/Raqib/LICENSE
+          cd pack && 7z a -tzip -mx=9 Raqib-windows.zip Raqib > /dev/null && 7z t Raqib-windows.zip > /dev/null
+          sha256sum Raqib-windows.zip
+          gh release upload "$TAG" Raqib-windows.zip --clobber

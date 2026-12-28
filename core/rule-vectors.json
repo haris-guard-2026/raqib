@@ -1,0 +1,234 @@
+{
+ "about": "Test cases for counting repeats. Times are seconds from the start; every version must give the same tallies.",
+ "cases": [
+  {
+   "name": "3 weak hits a minute apart make a possible one",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.5
+    },
+    {
+     "t": 60,
+     "s": 0.5
+    },
+    {
+     "t": 120,
+     "s": 0.5
+    }
+   ],
+   "expect": {
+    "weak": 3,
+    "possible": 1,
+    "episodes": 0,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "a repeat 30 seconds after the last does not count",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.5
+    },
+    {
+     "t": 30,
+     "s": 0.5
+    },
+    {
+     "t": 60,
+     "s": 0.5
+    }
+   ],
+   "expect": {
+    "weak": 3,
+    "possible": 0,
+    "episodes": 0,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "6 weak hits a minute apart become strong",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.4
+    },
+    {
+     "t": 60,
+     "s": 0.4
+    },
+    {
+     "t": 120,
+     "s": 0.4
+    },
+    {
+     "t": 180,
+     "s": 0.4
+    },
+    {
+     "t": 240,
+     "s": 0.4
+    },
+    {
+     "t": 300,
+     "s": 0.4
+    }
+   ],
+   "expect": {
+    "weak": 6,
+    "possible": 2,
+    "episodes": 1,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "weak hits spread over more than 10 minutes stay weak",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.5
+    },
+    {
+     "t": 400,
+     "s": 0.5
+    },
+    {
+     "t": 800,
+     "s": 0.5
+    }
+   ],
+   "expect": {
+    "weak": 3,
+    "possible": 0,
+    "episodes": 0,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "two possible hits within 20 minutes make a strong episode",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.65
+    },
+    {
+     "t": 600,
+     "s": 0.65
+    }
+   ],
+   "expect": {
+    "weak": 0,
+    "possible": 2,
+    "episodes": 1,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "a warning, a return and a lock are one episode",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.8,
+     "k": "warn"
+    },
+    {
+     "t": 60,
+     "s": 0.8,
+     "k": "warn"
+    },
+    {
+     "t": 65,
+     "s": 0.8,
+     "k": "lock"
+    }
+   ],
+   "expect": {
+    "weak": 0,
+    "possible": 0,
+    "episodes": 1,
+    "locks": 1,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "explicit nudity at 90% twice within a minute is confirmed",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.93,
+     "x": true,
+     "k": "warn"
+    },
+    {
+     "t": 20,
+     "s": 0.95,
+     "x": true
+    }
+   ],
+   "expect": {
+    "weak": 0,
+    "possible": 0,
+    "episodes": 1,
+    "locks": 0,
+    "confirmed": 1
+   }
+  },
+  {
+   "name": "explicit nudity once is strong, not confirmed",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.95,
+     "x": true,
+     "k": "warn"
+    }
+   ],
+   "expect": {
+    "weak": 0,
+    "possible": 0,
+    "episodes": 1,
+    "locks": 0,
+    "confirmed": 0
+   }
+  },
+  {
+   "name": "two warnings far apart are two episodes",
+   "hits": [
+    {
+     "t": 0,
+     "s": 0.75,
+     "k": "warn"
+    },
+    {
+     "t": 3600,
+     "s": 0.75,
+     "k": "warn"
+    }
+   ],
+   "expect": {
+    "weak": 0,
+    "possible": 0,
+    "episodes": 2,
+    "locks": 0,
+    "confirmed": 0
+   }
+  }
+ ],
+ "rules": {
+  "possible": 0.6,
+  "strong": 0.7,
+  "confirmed": 0.9,
+  "confirmWindowSec": 60,
+  "weakRepeats": 3,
+  "weakWindowMin": 10,
+  "possibleRepeats": 2,
+  "possibleWindowMin": 20,
+  "spacingSec": 60
+ }
+}

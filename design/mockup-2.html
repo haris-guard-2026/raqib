@@ -1,0 +1,133 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رقيب: النموذج الثاني</title>
+<style>
+@font-face{font-family:Alexandria;src:url(../core/fonts/alexandria_bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../core/fonts/plex_arabic.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(../core/fonts/plex_arabic_semibold.ttf);font-weight:600}
+:root{--page:#dbe4e8;--bg:#eef3f5;--card:#fff;--ink:#0c2a36;--muted:#536b75;--line:#d3dee2;--brand:#0f4c5f;--on:#fff;--soft:#dcebef;--saffron:#f2b845;--saffron-ink:#7a5200;--lock:#b93c2a;--night:#061a22;--deep:#0c2a36}
+.dark{--page:#04141a;--bg:#0a252f;--card:#103441;--ink:#e9f2f4;--muted:#9ab3bc;--line:#1f4654;--brand:#7cc3d6;--on:#06222c;--soft:#174452;--saffron-ink:#f2b845;--lock:#ee7d68}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.65 Plex,"SF Arabic",sans-serif}
+h1,h2,h3,.d{font-family:Alexandria,"SF Arabic",sans-serif;font-weight:700;line-height:1.35;margin:0}p{margin:0}b{font-weight:600}
+button{font:600 14.5px/1.4 Plex,sans-serif;border:0;border-radius:13px;padding:12px 16px;cursor:pointer;background:var(--brand);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.q{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}.gold{background:var(--saffron);color:#06222c}.w{width:100%}.m{color:var(--muted);font-size:13px}
+main{max-width:1160px;margin:auto;padding:28px 22px 70px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:44px;align-items:start}
+.about{position:sticky;top:24px;display:grid;gap:22px}.about h1{font-size:31px}.about>p{max-width:56ch}
+.set2 b{display:block;margin-bottom:8px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{background:var(--card);color:var(--ink);padding:9px 14px}.opts [aria-pressed=true]{background:var(--brand);color:var(--on)}
+.phone{width:372px;height:780px;border-radius:44px;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 0 0 9px #0a1c23,0 26px 60px #06222c40;display:flex;flex-direction:column}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:18px}.view::-webkit-scrollbar{display:none}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:8px}nav button{flex:1;background:none;color:var(--muted);border-radius:0;padding:13px 0;font-size:13.5px}nav [aria-current=page]{color:var(--brand);box-shadow:inset 0 3px var(--brand)}
+/* the sky */
+.sky{color:#fff;padding:20px 20px 22px;position:relative;text-align:center;transition:background .8s}
+.sky .row{display:flex;justify-content:space-between;align-items:center;font-size:13px}.sky .chip{background:#00000038;border-radius:20px;padding:4px 12px;font-weight:600}
+.sky svg{display:block;width:100%;margin-top:2px;overflow:visible}.num{font-size:58px;line-height:1;margin-top:-118px;position:relative}.num.on{color:#0c2a36}
+.unit{font-size:16px;font-weight:600;margin-top:5px}.next{margin-top:14px;font-size:13.5px}.bar{height:7px;border-radius:7px;background:#ffffff33;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;border-radius:7px;background:var(--saffron);transition:width .8s}
+.sun{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.body{padding:14px 14px 0;display:grid;gap:12px}.card{background:var(--card);border-radius:20px;padding:16px}.card h3{font-size:17px}
+.oath{display:flex;gap:12px;align-items:center}.oath>div{flex:1}.oath.done{background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.facts div+div{border-inline-start:1px solid var(--line)}.facts .d{font-size:23px}
+.sos{display:flex;align-items:center;gap:14px;text-align:start;width:100%;padding:15px 18px;border-radius:20px}.sos i{width:38px;height:38px;border-radius:50%;background:var(--saffron);flex:none}.sos span{display:block;font-weight:400;font-size:13px;opacity:.85}
+.ayah{font-size:20px;line-height:2;text-align:center}
+.line{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0;padding-bottom:0}.line>div{flex:1}.line small{display:block;color:var(--muted);line-height:1.5}
+.sw{width:46px;height:27px;border-radius:14px;padding:0;background:var(--line);position:relative;flex:none}.sw:after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:inset-inline-start .15s}.sw[aria-checked=true]{background:var(--brand)}.sw[aria-checked=true]:after{inset-inline-start:22px}
+.val{color:var(--brand);font-weight:600;white-space:nowrap}
+.head{padding:22px 20px 2px}.head h2{font-size:25px}
+.road{position:relative;display:grid;gap:0}.st{display:flex;gap:14px;align-items:center;min-height:62px;position:relative}.st:not(:last-child):before{content:"";position:absolute;inset-inline-start:19px;top:46px;height:32px;width:3px;background:var(--line)}.st.on:not(:last-child):before{background:var(--saffron)}
+.orb{width:41px;height:41px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px Alexandria;background:var(--soft);color:var(--muted)}.st.on .orb{background:var(--saffron);color:#06222c}.st.now .orb{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--saffron)}
+.grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:12px 0}.grid i{aspect-ratio:1;border-radius:50%;background:var(--line)}.grid .c{background:var(--brand)}.grid .s{background:var(--saffron)}.grid .t{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--brand)}
+.hours{display:flex;align-items:flex-end;gap:4px;height:62px;margin:12px 0 4px}.hours i{flex:1;background:var(--soft);border-radius:4px 4px 0 0}.hours .hot{background:var(--saffron)}
+/* over other apps */
+.feed{position:absolute;inset:0;z-index:2;background:#8399a2;padding:14px;display:grid;gap:12px;align-content:start}.feed i{display:block;border-radius:14px;background:#ffffff3d;height:88px}.feed i:nth-child(even){height:230px}
+.over{position:absolute;inset:0;z-index:3;display:grid}
+.warn{align-self:start;margin:14px 12px;background:var(--deep);color:#fff;border-radius:28px;padding:20px;text-align:center;box-shadow:0 18px 40px #0007;animation:drop .35s cubic-bezier(.2,.9,.3,1.1)}
+.warn h3{font-size:23px}.ring{width:104px;margin:10px auto;position:relative}.ring svg{display:block;transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 38px Alexandria;color:var(--saffron)}
+.stake{background:#ffffff14;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14.5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.warn .q,.full .q{box-shadow:inset 0 0 0 1.5px #ffffff4d;color:#fff}
+.full{background:linear-gradient(#061a22,#0f3a49);color:#fff;padding:34px 24px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;animation:fade .45s}.full h3{font-size:25px}.full .ayah{font-size:24px;margin:auto 0}.full .soft{color:#b4c9d1}.full .sp{flex:1}
+.party{background:linear-gradient(#0f4c5f,#c98a2b 78%,#f2b845)}.party .num{margin:0;font-size:104px;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe3a1;animation:up 2.6s infinite ease-out;opacity:0}
+.breath{width:200px;height:200px;border-radius:50%;background:radial-gradient(#f2b845,#f2b84522 70%);display:grid;place-items:center;font:700 22px Alexandria;animation:breath 14s infinite ease-in-out;margin:auto}
+.steps{display:flex;gap:6px;width:100%}.steps i{flex:1;height:5px;border-radius:5px;background:#ffffff2e}.steps .on{background:var(--saffron)}
+input[type=text]{width:100%;font:400 15px Plex;border:0;border-radius:13px;padding:13px;background:#ffffff1f;color:#fff}input::placeholder{color:#b4c9d1}
+.reasons{width:100%;display:grid;gap:8px;text-align:start}.reasons div{background:#ffffff14;border-radius:14px;padding:11px 14px}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes up{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-260px);opacity:0}}@keyframes breath{0%,100%{transform:scale(.55)}29%,57%{transform:scale(1)}}
+section{margin-top:64px}section>h2{font-size:23px;margin-bottom:6px}section>p{max-width:64ch;color:var(--muted);margin-bottom:20px}
+.wide{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}
+.win{background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 44px #06222c2e}.tb{height:36px;display:flex;gap:8px;align-items:center;padding:0 14px;direction:ltr;background:var(--card)}.tb i{width:12px;height:12px;border-radius:50%}.in{display:grid;grid-template-columns:112px 1fr}.side{padding:16px 10px;background:var(--card);display:grid;gap:4px;align-content:start;font-size:14px}.side span{padding:8px 11px;border-radius:10px;color:var(--muted)}.side .on{background:var(--soft);color:var(--brand);font-weight:600}
+.win .num,.tv .num{font-size:52px;margin-top:-27%}.tv{border-radius:12px;box-shadow:0 0 0 10px #0a1c23;overflow:hidden;background:var(--night);color:#fff}.tv .sky{padding:16px 22px 18px}.tv .b{display:flex;gap:10px;padding:0 22px 18px}.tv .b span{flex:1;text-align:center;background:#ffffff1a;border-radius:12px;padding:10px;font-weight:600;font-size:14px}.tv .b .on{background:var(--saffron);color:#06222c}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:18px;overflow:hidden}th,td{text-align:start;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}th{font-weight:600;background:var(--soft)}.scroll{overflow-x:auto}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.about{position:static}.phone{margin:auto;max-width:100%}.wide{grid-template-columns:1fr}}@media(max-width:420px){main{padding:18px 12px 50px}.phone{width:100%;border-radius:30px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.breath{transform:scale(.8)}}
+</style></head><body><main>
+<div class="stage"><div class="about">
+<div><h1>كل يوم ثبات، شمسك تطلع أكثر</h1></div>
+<p>الجفن في الشعار صار أفق، والشمس تطلع من وراه مع أيامك: من ليل، إلى فجر، إلى شروق. والرموش السبعة تحته هي آخر سبعة أيام.</p>
+<div class="set2"><b>جرّب الستريك</b><div class="opts" id="days"></div></div>
+<div class="set2"><b>جرّب المواقف</b><div class="opts" id="acts"></div></div>
+<div class="set2"><b>الشكل</b><div class="opts"><button id="dark" aria-pressed="false">داكن</button></div></div>
+<p class="m">نموذج للشكل والكلام فقط، والأرقام فيه للتجربة. التبويبات والأزرار داخل الجوال تشتغل.</p>
+</div>
+<div class="phone" id="phone"><div class="feed" id="feed" hidden><i></i><i></i><i></i><i></i></div><div class="view" id="view"></div><nav id="nav"></nav><div id="over"></div></div></div>
+
+<section><h2>على الماك والويندوز والتلفاز</h2><p>نفس الأفق ونفس الستريك. كل جهاز يحسب لحاله، لأن رقيب بدون حساب ولا إنترنت.</p>
+<div class="wide"><div class="win"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="in"><div class="side"><span class="on">اليوم</span><span>رحلتي</span><span>الإعدادات</span></div><div data-sky></div></div></div>
+<div class="tv"><div data-sky></div><div class="b"><span class="on">ساعدني الآن</span><span>رحلتي</span><span>الإعدادات</span></div></div></div></section>
+
+<section><h2>وش يقدر رقيب يمنع على كل جهاز</h2><p>الهدف إن الإيقاف في لحظة ضعف يصير صعب، ويبقى قرارك بيدك إذا هديت. الحذف ما ينمنع بالكامل على أي جهاز.</p>
+<div class="scroll"><table><tr><th>الجهاز</th><th>الإيقاف من داخل رقيب</th><th>الإيقاف من برّا</th></tr>
+<tr><td><b>أندرويد</b></td><td>الخطوات الأربع</td><td>يقفل صفحة إيقافه وحذفه في إعدادات الجوال</td></tr>
+<tr><td><b>ماك</b></td><td>الخطوات الأربع</td><td>يرجع يشتغل لو أُغلق بالقوة. الحذف وسحب الإذن يبقون ممكنين</td></tr>
+<tr><td><b>ويندوز</b></td><td>الخطوات الأربع</td><td>يرجع يشتغل لو أُغلق بالقوة. الحذف يبقى ممكن</td></tr>
+<tr><td><b>تلفاز</b></td><td>انتظار 24 ساعة وتأكيد، بدون كتابة</td><td>ما يقدر يمنعه</td></tr></table></div></section>
+</main><script>
+const $=(s,r=document)=>r.querySelector(s),STAGES=[[0,'الليل'],[1,'أول الضوء'],[3,'الفجر'],[7,'الإسفار'],[14,'الشروق'],[30,'الضحى'],[60,'الظهيرة'],[90,'وضح النهار']],
+SKY=['#061a22,#0c2a36','#071e2a,#14404f','#0a2738,#2b5566','#0f3247,#6b5a63','#12425a,#a8693f','#12526a,#b9792f','#0f5f7a,#a97c2c','#0f6785,#b88a2c'];
+let S={d:12,best:19,total:47,sworn:false,tab:0,slip:false},timer;
+const stage=d=>STAGES.filter(s=>d>=s[0]).length-1,unit=d=>d===0?'يبدأ من الآن':d===1?'يوم ثبات':d===2?'يومين ثبات':d<=10?'أيام ثبات':'يوم ثبات',left=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوم';
+const streak=()=>S.d===0?'يومك الأول':S.d===1?'ستريكك: يوم':S.d===2?'ستريكك: يومين':'ستريكك: '+left(S.d);
+function sky(){const i=stage(S.d),nx=STAGES[i+1],fr=nx?(S.d-STAGES[i][0])/(nx[0]-STAGES[i][0]):1,rise=S.d===0?98:Math.max(-8,40-i*6.5-fr*5);
+ const P=t=>[(1-t)**2*300+2*t*(1-t)*165+t*t*30,(1-t)**2*92+2*t*(1-t)*176+t*t*92];
+ const lash=Array.from({length:7},(_,k)=>{const t=.14+k*.12,[x,y]=P(t),dx=2*(1-t)*-135+2*t*-135,dy=2*(1-t)*84+2*t*-84,l=Math.hypot(dx,dy),a=dy/l,b=-dx/l,ago=6-k,clean=ago<S.d,sl=S.slip&&ago===0;return`<path d="M${x+a*11} ${y+b*11}L${x+a*27} ${y+b*27}" stroke="${clean?'#f2b845':'#fff'}" opacity="${clean?1:sl?.75:.28}"/>`}).join('');
+ return`<div class="sky" style="background:linear-gradient(${SKY[i]})"><div class="row"><span>الأحد 27 ديسمبر</span><span class="chip">${STAGES[i][1]}</span></div>
+ <svg viewBox="0 0 330 172" role="img" aria-label="الشمس فوق الأفق، وآخر سبعة أيام"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffd987"/><stop offset=".42" stop-color="#f2b845" stop-opacity=".55"/><stop offset="1" stop-color="#f2b845" stop-opacity="0"/></radialGradient><clipPath id="c"><path d="M0 -40H330V92L300 92Q165 176 30 92L0 92Z"/></clipPath></defs>
+ <g clip-path="url(#c)"><g class="sun" style="transform:translateY(${rise}px)"><circle cx="165" cy="82" r="92" fill="url(#g)"/><circle cx="165" cy="82" r="47" fill="#f2b845"/></g></g>
+ <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M300 92Q165 176 30 92" stroke="#fff"/>${lash}</g></svg>
+ <div class="d num ${S.d?'on':''}">${S.d}</div><div style="height:62px"></div><div class="unit">${unit(S.d)}</div>
+ ${nx?`<div class="next">${left(nx[0]-S.d)} وتوصل ${nx[1]}<div class="bar"><i style="width:${Math.max(4,fr*100)}%"></i></div></div>`:'<div class="next">كمّلت التسعين بفضل الله. خلّك ثابت.</div>'}</div>`}
+const sw=(on,n)=>`<button class="sw" role="switch" aria-checked="${on}" aria-label="${n}"></button>`,line=(t,s,r)=>`<div class="line"><div>${t}<small>${s}</small></div>${r}</div>`;
+const TABS=['اليوم','رحلتي','الإعدادات'],V=[
+()=>sky()+`<div class="body">
+ ${S.slip?`<div class="card"><h3>باب التوبة مفتوح</h3><p>استغفر وابدأ من الآن. أيامك الـ${S.total} باقية في رحلتك، واليوم أول يوم في الستريك الجديد.</p><p class="ayah" style="font-size:19px">«احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللهِ وَلَا تَعْجِزْ»</p><p class="m" style="text-align:center">رواه مسلم 2664</p></div>`:S.d+1===S.best+1&&S.d?`<div class="card"><h3>هذا أطول ستريك لك</h3><p>الحمد لله اللي أعانك. خلّك ثابت.</p></div>`:''}
+ <div class="card oath ${S.sworn?'done':''}">${S.sworn?`<div><h3>خطتك جاهزة</h3><p class="m">إذا جتك الرغبة، نذكّرك فيها.</p></div>`:`<div><h3>خطة اليوم</h3><p class="m">إذا جتني الرغبة، أحط الجوال برّا الغرفة وأتوضأ.</p></div><button data-do="oath">اعتمدها</button>`}</div>
+ <button class="sos" data-do="breath"><i></i><div>ساعدني الآن<span>دقيقة تنفّس، وبعدها خطوة وحدة</span></div></button>
+ <div class="card facts"><div><div class="d">${S.best}</div><span class="m">أطول ستريك</span></div><div><div class="d">${S.total}</div><span class="m">كل أيام ثباتك</span></div><div><div class="d">8</div><span class="m">مرات ثبتّ فيها</span></div></div>
+ <div class="card"><p class="ayah">﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ﴾</p><p class="m" style="text-align:center">العنكبوت 69</p></div>
+ <div class="card"><h3>رصد اليوم</h3><p class="m">ما رصد رقيب شي للحين. آخر فحص قبل لحظات.</p></div></div>`,
+()=>`<div class="head"><h2>رحلتي</h2></div><div class="body"><div class="card road">${STAGES.slice(1).map((s,i)=>`<div class="st ${S.d>=s[0]?'on':''} ${stage(S.d)===i+1?'now':''}"><span class="orb">${s[0]}</span><div><b>${s[1]}</b><div class="m">${S.d>=s[0]?'وصلتها':'باقي '+left(s[0]-S.d)}</div></div></div>`).join('')}</div>
+ <div class="card"><h3>تحدي التسعين</h3><p class="m">هدف تمشي له يوم بيوم، مو رقم سحري.</p><div class="grid">${Array.from({length:90},(_,i)=>`<i class="${i<S.d?'c':''} ${i===S.d?'t':''}"></i>`).join('')}</div><button class="q w" data-do="slip">تعثرت اليوم</button><p class="m" style="text-align:center;margin-top:8px">هذا بينك وبين ربك، وما يطلع من جهازك.</p></div>
+ <div class="card"><h3>وقتك الصعب</h3><p class="m">أكثر الرصد عندك بين 11 و1 بالليل.</p><div class="hours">${[2,1,1,2,3,2,4,5,4,9,14,12].map(v=>`<i class="${v>8?'hot':''}" style="height:${v*7}%"></i>`).join('')}</div><button class="w" data-do="note">ذكّرني قبله بربع ساعة</button></div>
+ <div class="card"><h3>ليش بدأت</h3><p>أبي أنام مرتاح البال.</p><p>أبي أكون قدوة لعيالي.</p></div></div>`,
+()=>`<div class="head"><h2>الإعدادات</h2></div><div class="body">
+ <div class="card"><h3>الحماية</h3>${line('الرصد','صارم دايم: العري واللباس المكشوف',sw(true,'الرصد'))}${line('قفل التطبيق','ربع ساعة إذا تكرر الرصد',sw(true,'القفل'))}${line('تصعيب الإيقاف','أربع خطوات قبل أي إيقاف',sw(true,'تصعيب الإيقاف'))}</div>
+ <div class="card"><h3>التحفيز</h3>${line('خطة الصباح','إذا جتني الرغبة، وش أسوي','<span class="val">7:00 ص</span>')}${line('سؤال الليل','كيف كان يومك؟','<span class="val">10:00 م</span>')}${line('تنبيه الوقت الصعب','قبله بربع ساعة',sw(true,'الوقت الصعب'))}${line('احتفال المراحل','إذا وصلت مرحلة جديدة',sw(true,'الاحتفال'))}</div>
+ <div class="card"><h3>وقت التنبيه</h3>${line('كلامك على التنبيه','يطلع لك سببك أنت','<span class="val">تعديل</span>')}${line('الآيات','تذكير ورجاء بالتناوب','<span class="val">الكل</span>')}${line('شخص ترتاح له','زر اتصال وقت الحاجة','<span class="val">إضافة</span>')}</div>
+ <div class="card"><h3>الشكل</h3>${line('المظهر','','<span class="val">مع الجهاز</span>')}${line('حجم الخط','','<span class="val">عادي</span>')}${line('الحركة','الشمس والتنفس والاحتفال',sw(true,'الحركة'))}</div>
+ <div class="card"><h3>بياناتي</h3>${line('السجل','90 يوم في جهازك، بدون صور','<span class="val">تصدير</span>')}<button class="q w" style="margin-top:12px" data-do="stop">إيقاف رقيب</button></div></div>`];
+const over=h=>{clearInterval(timer);$('#over').innerHTML=h?`<div class="over">${h}</div>`:'';$('#feed').hidden=true},steps=n=>`<div class="steps" aria-label="الخطوة ${n} من 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const A={
+ warn(){over(`<div class="warn" role="alertdialog" aria-label="تنبيه"><h3>غُض بصرك</h3><div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" fill="none" stroke="#ffffff24" stroke-width="7"/><circle id="arc" cx="52" cy="52" r="46" fill="none" stroke="#f2b845" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg><b id="cnt">10</b></div><p class="stake"><b>${streak()}.</b> وأنت قلت: أبي أنام مرتاح البال.</p><div class="two"><button class="gold" data-do="home">أغلق التطبيق</button><button class="q" data-do="breath">تنفّس معي</button></div></div>`);$('#feed').hidden=false;let n=10;timer=setInterval(()=>{if(--n<0){return over('')}$('#cnt').textContent=n;$('#arc').setAttribute('stroke-dasharray',n*10+' 100')},1000)},
+ lock(){over(`<div class="full"><h3>وقفناها هنا</h3><p class="soft">انقفل إكس، وينفتح 10:25 م</p><p class="ayah">﴿إِنَّ الَّذِينَ اتَّقَوْا إِذَا مَسَّهُمْ طَائِفٌ مِنَ الشَّيْطَانِ تَذَكَّرُوا فَإِذَا هُمْ مُبْصِرُونَ﴾<br><span class="soft" style="font-size:14px">الأعراف 201</span></p><p class="stake w">ستريكك ما انكسر. القفل يبعدك عن المحتوى، وما يحكم عليك.</p><button class="gold w" data-do="breath">دقيقة تنفّس</button><button class="q w" data-do="home">تمام</button></div>`)},
+ breath(){over(`<div class="full"><h3>خذ نفس معي</h3><p class="soft">الرغبة تعلى ثم تهدأ.</p><div class="breath"><span id="bw">شهيق</span></div><p class="ayah" style="font-size:19px">«وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللهُ»<br><span class="soft" style="font-size:14px">متفق عليه</span></p><button class="gold w" data-do="wave">هدأت، الحمد لله</button><button class="q w" data-do="home">رجوع</button></div>`);const W=[['شهيق',4],['احبس نفسك',4],['زفير',6]];let t=0;timer=setInterval(()=>{t=(t+1)%14;$('#bw').textContent=t<4?W[0][0]:t<8?W[1][0]:W[2][0]},1000)},
+ wave(){over(`<div class="full"><div class="sp"></div><h3>الحمد لله اللي أعانك. هذي التاسعة</h3><p class="soft">وش كان السبب؟</p><div class="two w">${['ملل','ضغط','وحدة','سهر','فضول','غير ذلك'].map(c=>`<button class="q" data-do="home">${c}</button>`).join('')}</div><div class="sp"></div></div>`)},
+ party(){const i=Math.max(1,stage(S.d));over(`<div class="full party">${Array.from({length:14},(_,k)=>`<span class="spark" style="left:${6+k*6.6}%;bottom:${20+k%4*9}%;animation-delay:${k%7*.3}s"></span>`).join('')}<div class="sp"></div><p>وصلت مرحلة</p><h3 style="font-size:38px">${STAGES[i][1]}</h3><div class="d num">${STAGES[i][0]}</div><p>${unit(STAGES[i][0])} ورا بعض</p><div class="sp"></div><p class="ayah" style="margin:0">﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾<br><span style="font-size:14px">هود 88</span></p><button class="w" style="background:#06222c;color:#fff" data-do="home">الحمد لله، نكمل</button></div>`)},
+ stop(){over(`<div class="full">${steps(1)}<h3>قبل ما توقفه، دقيقة</h3><p class="soft">لا تقرر وأنت في لحظة رغبة. استعن بالله وخذ دقيقة.</p><div class="breath"><span>تنفّس</span></div><p class="soft">الزر ينفتح بعد دقيقة. هنا نتخطاها عشان تشوف الباقي.</p><button class="q w" data-do="stop2">كمّل</button><button class="gold w" data-do="home">غيّرت رأيي</button></div>`)},
+ stop2(){over(`<div class="full">${steps(2)}<h3>هذا اللي وفقك الله له</h3><div class="d num" style="margin:8px 0 0;color:#f2b845">${S.d}</div><p>${unit(S.d)}، و${S.total} بالمجموع</p><div class="reasons"><p class="soft">وهذي أسبابك أنت:</p><div>أبي أنام مرتاح البال.</div><div>أبي أكون قدوة لعيالي.</div></div><div class="sp"></div><button class="q w" data-do="stop3">لسا أبي أوقفه</button><button class="gold w" data-do="home">خلّه شغّال</button></div>`)},
+ stop3(){over(`<div class="full">${steps(3)}<h3>اكتبها بيدك</h3><p class="soft">اكتب: أوقف رقيب وأنا هادي ومقتنع</p><input type="text" id="typed" aria-label="اكتب الجملة" placeholder="الجملة هنا"><div class="sp"></div><button class="q w" id="go" data-do="stop4" disabled>كمّل</button><button class="gold w" data-do="home">خلّه شغّال</button></div>`);$('#typed').oninput=e=>$('#go').disabled=e.target.value.trim()!=='أوقف رقيب وأنا هادي ومقتنع'},
+ stop4(){over(`<div class="full">${steps(4)}<div class="sp"></div><h3>باقي 24 ساعة</h3><p>رقيب يبقى شغّال لين تخلص، وبعدها نسألك مرة أخيرة. إذا ما رديت خلال ساعتين، ينلغي الطلب ويكمل رقيب.</p><div class="sp"></div><button class="gold w" data-do="home">ألغِ الطلب وكمّل</button><button class="q w" data-do="home">تمام</button></div>`)},
+ oath(){S.sworn=true;draw()},slip(){S={...S,slip:true,d:0,tab:0};draw()},note(){over(`<div style="align-self:start;margin:14px 12px" class="warn"><h3 style="font-size:18px">وقتك الصعب قرّب</h3><p class="stake" style="margin:10px 0 14px">حط الجوال برّا الغرفة الليلة. ${S.d?'بكرة تصير '+left(S.d+1)+'.':''}</p><button class="gold w" data-do="home">تم</button></div>`)},home(){over('')}};
+function draw(){$('#view').innerHTML=V[S.tab]();$('#view').scrollTop=0;$('#nav').innerHTML=TABS.map((t,i)=>`<button data-tab="${i}" ${i===S.tab?'aria-current="page"':''}>${t}</button>`).join('');document.querySelectorAll('[data-sky]').forEach(e=>e.innerHTML=sky());
+ $('#days').innerHTML=[1,3,7,12,19,30,60,90].map(n=>`<button data-d="${n}" aria-pressed="${n===S.d}">${n}</button>`).join('')+`<button data-do="slip" aria-pressed="${S.slip}">بعد تعثر</button>`}
+$('#acts').innerHTML=[['warn','التنبيه'],['lock','القفل'],['breath','ساعدني الآن'],['note','الوقت الصعب'],['party','احتفال مرحلة'],['stop','خطوات الإيقاف']].map(a=>`<button data-do="${a[0]}">${a[1]}</button>`).join('');
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.do)A[b.dataset.do]();else if(b.dataset.tab){S.tab=+b.dataset.tab;draw()}else if(b.dataset.d){const d=+b.dataset.d;S={...S,d,slip:false,best:Math.max(19,d),total:Math.max(47,d+28)};over('');draw()}else if(b.role==='switch'||b.classList.contains('sw'))b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')};
+dark.onclick=()=>dark.setAttribute('aria-pressed',document.body.classList.toggle('dark'));draw();
+</script></body></html>

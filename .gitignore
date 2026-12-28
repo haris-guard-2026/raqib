@@ -1,0 +1,12 @@
+build/
+.gradle/
+.kotlin/
+local.properties
+.DS_Store
+*.jks
+*.keystore
+bin/
+obj/
+mac/Vendor/
+out/
+shots/
